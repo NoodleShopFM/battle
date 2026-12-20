@@ -20,7 +20,7 @@ function load(){
   return [(a+b)/(2*n-2),a/(n-1),b/(n-1),c,h]
  })
  order=names.map((_,i)=>i).sort((i,j)=>stats[j][0]-stats[i][0]||byName(i,j))
- $('clan').value=clan
+ for(const btn of $('clan').children)btn.setAttribute('aria-pressed',String(btn.value===clan))
  $('player').innerHTML=names.map((s,i)=>'<option value="'+i+'">'+esc(s)+'</option>').join('')
  choose(me)
 }
@@ -119,7 +119,7 @@ function inspect(i,j){
  }
  $('duel').innerHTML=card(i,j)
 }
-$('clan').onchange=e=>{clan=e.target.value;save('clan',clan);filter=0;zoom=1;load()}
+for(const btn of $('clan').children)btn.onclick=()=>{if(btn.value===clan)return;clan=btn.value;save('clan',clan);filter=0;zoom=1;load()}
 $('player').onchange=e=>choose(+e.target.value)
 $('lang').onchange=e=>{language=e.target.value;save('language',language);render()}
 $('theme').onclick=()=>{light=!light;save('theme',light?'light':'dark');render()}
@@ -141,12 +141,26 @@ const attributes={
  SkillDamageMulti:['Skill damage','Dano de habilidade','Vaardigheidsschade'],
  NthAttackDamageMulti:['Every 5th attack','A cada 5º ataque','Elke 5e aanval']
 }
+// Keep three leading digits without rounding across a suffix boundary.
+function compact(value){
+ const digits=BigInt(value).toString()
+ const suffix=['','k','m','b','t','q','A']
+ const tier=Math.min(suffix.length-1,Math.floor((digits.length-1)/3))
+ const places=Math.max(0,3-(digits.length-3*tier))
+ const scale=10n**BigInt(Math.max(0,3*tier-places))
+ const display=tier?Number(BigInt(value)/scale)/10**places:Number(value)
+ return display.toLocaleString(locale(),{useGrouping:false,maximumFractionDigits:2})+suffix[tier]
+}
+function bonus(value){
+ const places=value>=100?0:value>=10?1:2
+ return value.toLocaleString(locale(),{maximumFractionDigits:places})
+}
 function profile(){
  const p=profiles[clan][names[me]]
  const pair=(title,value)=>'<div class="pair"><span>'+esc(title)+'</span><b>'+esc(value)+'</b></div>'
- const big=(title,key)=>pair(title,BigInt(p[key]).toLocaleString(locale()))
+ const big=(title,key)=>pair(title,compact(p[key]))
  const equipment=(title,items)=>'<article><h2>'+title+'</h2>'+(items.length?items.map(([id,level])=>pair(tr(equipmentNames[id]),t('Lv. ','Nv. ','Lvl. ')+level)).join(''):'<small>'+t('None equipped','Nenhum equipado','Niets uitgerust')+'</small>')+'</article>'
- const sub=Object.keys(attributes).filter(k=>p.sub[k]>0).map(k=>pair(tr(attributes[k]),'+'+p.sub[k].toLocaleString(locale(),{maximumFractionDigits:2})+(k==='AttackRange'?'':'%'))).join('')
+ const sub=Object.keys(attributes).filter(k=>p.sub[k]>0).map(k=>pair(tr(attributes[k]),'+'+bonus(p.sub[k])+(k==='AttackRange'?'':'%'))).join('')
  app.innerHTML='<article class="totals"><h2>'+esc(names[me])+'</h2>'+
  big(t('Power','Poder','Kracht'),'power')+big(t('Total damage','Dano total','Totale schade'),'damage')+big(t('Total health','Vida total','Totale gezondheid'),'health')+
  '<small>'+t('Profile captured','Perfil registrado','Profiel vastgelegd')+' · '+stamp(p.time)+'</small></article>'+
