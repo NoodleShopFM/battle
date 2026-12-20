@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Battle · Forge Master</title><link rel="stylesheet" href="style.css"><script defer src="rates.js"></script><script defer src="battle.js"></script></head><body>
+<header><div><svg viewBox="0 0 48 36" width="38" fill="currentColor" aria-hidden="true"><path d="M1 32 19 4l5 8-4 6-1-3L8 32zM12 32 32 1l16 31h-7l-9-19-5 9 5-3 6 13H26l-3-5-3 5z"/></svg><strong>Battle</strong><select id="clan" aria-label="Clan"><option>P3AK</option><option>PRIME</option></select><button id="lang"></button><button id="theme"></button></div></header>
+<section><svg id="land" viewBox="0 0 1440 270" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient>
+<linearGradient id="fade" x2="0" y2="1"><stop stop-color="var(--bg)" stop-opacity="0"/><stop offset="1" stop-color="var(--bg)"/></linearGradient>
+<g id="fir"><path d="M0 0l-6 18 3-1-7 15 5-2-8 16 11-3v9h4v-9l11 3-8-16 5 2-7-15 3 1z"/></g>
+<g id="peak">
+<path fill="var(--rock)" d="M-25 151 58 98 87 103 167 33 183 47 202 38 285 106 329 96 414 159 464 154 630 235H0Z"/>
+<path fill="var(--shadow)" d="M167 33 144 100 212 178 178 113 208 129 182 78 257 151 207 84 285 106 202 38 183 47Z"/>
+<path fill="var(--ice)" d="M77 112 167 33 183 47 202 38 254 81 213 59 221 72 198 57 193 77 173 55 174 70 164 61 142 92 149 66 118 100 127 81Z"/>
+<path fill="var(--ice)" opacity=".65" d="M278 126 329 96 379 133 332 113 345 131 315 110Z"/>
+<path fill="var(--shadow)" d="M0 114 75 146 119 139 187 177 276 155 385 193 443 181 620 238H0Z"/>
+</g>
+</defs>
+<path fill="url(#sky)" d="M0 0h1440v270H0z"/>
+<g id="stars" fill="var(--ice)"></g>
+<path fill="var(--rock)" opacity=".55" d="M0 100 165 127 301 66 380 133 420 121 610 201 740 176 818 189 980 111 1010 127 1142 55 1222 103 1440 76V270H0Z"/>
+<use href="#peak"/><use href="#peak" transform="translate(1440 10) scale(-1 1)"/>
+<g id="trees" fill="var(--bg)"></g>
+<path fill="url(#fade)" d="M0 110h1440v160H0z"/>
+</svg>
+<div><small id="tag"></small><select id="player"></select></div></section>
+<main id="app"></main><nav id="nav"></nav></body></html>
